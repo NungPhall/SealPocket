@@ -1142,3 +1142,50 @@ input[type="range"]::-moz-range-thumb {
   min-width: 0;
 }
 #tab-month .expense-controls .icon-x { min-width: 0; }
+
+/* Settings dialog */
+#firebaseSection .expense-item > div:first-child {
+  flex-wrap: wrap;
+  align-items: flex-start !important;
+}
+#firebaseSection .expense-item > div:first-child strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#firebaseSection .badge {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#firebaseSection .slider-sub { overflow-wrap: anywhere; }
+#modalBackdrop:has(#firebaseSection) .modal-body > .btn-row,
+#firebaseSection .btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#modalBackdrop:has(#firebaseSection) .btn {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  #modalBackdrop:has(#firebaseSection) { padding: 10px; }
+  #modalBackdrop:has(#firebaseSection) .modal {
+    max-height: calc(100dvh - 20px);
+  }
+  #modalBackdrop:has(#firebaseSection) .modal-header { padding: 12px; }
+  #modalBackdrop:has(#firebaseSection) .modal-body {
+    padding: 12px;
+    gap: 10px;
+    overscroll-behavior: contain;
+  }
+  #firebaseSection .expense-item { padding: 10px; gap: 8px !important; }
+  #modalBackdrop:has(#firebaseSection) .btn {
+    padding: 8px 6px;
+    min-height: 40px;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  #modalBackdrop:has(#firebaseSection) .textarea { min-height: 72px; }
+}
