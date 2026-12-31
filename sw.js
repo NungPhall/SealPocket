@@ -1,5 +1,5 @@
-const CACHE = 'seal-pocket-pwa-v1';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './app.js?v=3', './firebase-sync.js', './firebase-sync.js?v=2', './firebase-config.js', './firebase-config.js?v=2', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'seal-pocket-pwa-v2';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './app.js?v=3', './firebase-sync.js', './firebase-sync.js?v=2', './firebase-config.js', './firebase-config.js?v=2', './manifest.webmanifest', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
