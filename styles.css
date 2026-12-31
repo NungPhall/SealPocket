@@ -1107,3 +1107,38 @@ input[type="range"]::-moz-range-thumb {
   #tab-month .expense-name { font-size: 0.92rem; overflow-wrap: anywhere; }
   #tab-month .slider-sub { font-size: 0.78rem; }
 }
+
+/* Keep expense controls aligned to the right */
+#tab-month .expense-head {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#tab-month .expense-name-wrap {
+  flex: 1 1 80px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#tab-month .expense-controls {
+  display: grid;
+  grid-template-columns: minmax(86px, 1fr) minmax(74px, 1fr) 28px;
+  flex: 0 1 204px;
+  width: 204px;
+  max-width: 100%;
+  margin-left: auto;
+  gap: 6px;
+  align-items: center;
+}
+#tab-month .expense-controls .select-sm,
+#tab-month .expense-controls .num-inline {
+  width: 100%;
+  min-width: 0;
+}
+#tab-month .expense-controls .num-input {
+  width: 100%;
+  min-width: 0;
+}
+#tab-month .expense-controls .icon-x { min-width: 0; }
