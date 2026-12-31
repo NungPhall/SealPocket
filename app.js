@@ -2408,6 +2408,25 @@
     }
   });
 
+  // Allow number fields to be cleared while editing.
+  document.addEventListener('input', (event) => {
+    if (event.target.matches('input[type="number"]') && event.target.value === '') {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  document.addEventListener('change', (event) => {
+    if (event.target.matches('input[type="number"]') && event.target.value === '') {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  document.addEventListener('focusout', (event) => {
+    const input = event.target;
+    if (!input.matches('input[type="number"]') || input.value !== '') return;
+    input.value = input.min || '0';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
   // Initial render
   switchTab('month');
 })();
