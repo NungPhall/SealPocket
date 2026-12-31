@@ -154,6 +154,9 @@
     } catch {
       // ignore storage quota errors
     }
+    if (window.AppSync?.onStateSaved) {
+      window.AppSync.onStateSaved(state);
+    }
   }
 
   function fmt(n, digits = 0) {
@@ -2206,9 +2209,64 @@
   }
 
   // ======================== SETTINGS MODAL ========================
+  function renderFirebaseSectionHtml() {
+    const info = window.AppSync?.getInfo?.() || { configured: false, user: null, status: 'not_configured', message: '' };
+    if (!info.configured) {
+      return `
+        <div class="expense-item" style="gap:6px">
+          <div style="font-weight:600;font-size:0.9rem">ซิงค์ข้ามเครื่อง (Firebase)</div>
+          <div class="slider-sub">ยังไม่ได้ใส่ค่า Config ใน <code>firebase-config.js</code> — ตอนนี้ข้อมูลยังบันทึกในเครื่อง (localStorage) อยู่ครับ</div>
+        </div>
+      `;
+    }
+    if (!info.user) {
+      return `
+        <div class="expense-item" style="gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <strong style="font-size:0.9rem">ซิงค์ข้ามเครื่อง (Firebase)</strong>
+            <span class="badge">ออฟไลน์</span>
+          </div>
+          <div class="slider-sub">${esc(info.message)}</div>
+          <button type="button" class="btn btn-primary btn-block" id="btnFirebaseSignIn">เข้าสู่ระบบด้วย Google</button>
+        </div>
+      `;
+    }
+    const badgeCls = info.status === 'error' ? 'bad' : info.status === 'synced' ? 'ok' : 'primary';
+    return `
+      <div class="expense-item" style="gap:8px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:0.9rem">${esc(info.user.name)}</strong>
+          <span class="badge ${badgeCls}">${esc(info.message)}</span>
+        </div>
+        ${info.user.email ? `<div class="slider-sub">${esc(info.user.email)}</div>` : ''}
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btnFirebaseSyncNow" style="flex:1">ซิงค์ตอนนี้</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnFirebaseSignOut" style="flex:1">ออกจากระบบ</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindFirebaseSection(container) {
+    container.querySelector('#btnFirebaseSignIn')?.addEventListener('click', async () => {
+      const res = await window.AppSync?.signIn?.();
+      if (res && !res.ok) showToast(res.error || 'เข้าสู่ระบบไม่สำเร็จ');
+    });
+    container.querySelector('#btnFirebaseSyncNow')?.addEventListener('click', async () => {
+      await window.AppSync?.forceSync?.();
+      showToast('ซิงค์ข้อมูลขึ้น Firebase แล้ว');
+    });
+    container.querySelector('#btnFirebaseSignOut')?.addEventListener('click', async () => {
+      await window.AppSync?.signOut?.();
+      showToast('ออกจากระบบแล้ว');
+    });
+  }
+
   document.getElementById('btnOpenSettings').addEventListener('click', () => {
     openModal('ตั้งค่าและสำรองข้อมูล', `
-      <div class="card-subtitle">ข้อมูลทั้งหมดถูกเก็บไว้ในเครื่องนี้เท่านั้น (localStorage) ไม่ได้ส่งขึ้นเซิร์ฟเวอร์ใดๆ</div>
+      <div id="firebaseSection">${renderFirebaseSectionHtml()}</div>
+      <hr class="divider">
+      <div class="card-subtitle">สามารถสำรองหรือย้ายข้อมูลเป็นไฟล์ JSON ได้ตลอดเวลา</div>
       <div class="btn-row">
         <button type="button" class="btn" id="btnExportFile" style="flex:1">ดาวน์โหลดไฟล์สำรอง</button>
         <button type="button" class="btn" id="btnCopyJson" style="flex:1">คัดลอกข้อความสำรอง</button>
@@ -2228,6 +2286,7 @@
       <hr class="divider">
       <button type="button" class="btn btn-danger btn-block" id="btnResetAll">เริ่มใหม่ทั้งหมด (รีเซ็ตตัวเลข)</button>
     `, (body) => {
+      bindFirebaseSection(body);
       body.querySelector('#btnExportFile').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2317,6 +2376,29 @@
   document.getElementById('btnToggleTheme')?.addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme');
     applyTheme(cur === 'dark' ? 'light' : 'dark');
+    if (window.AppSync?.onThemeSaved) {
+      window.AppSync.onThemeSaved();
+    }
+  });
+
+  // Bridge for Firebase cloud sync module
+  window.AppStateBridge = {
+    getState: () => state,
+    applyState: (newState) => {
+      state = mergeDeep(defaultState(), newState);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      switchTab(state.activeTab || 'month');
+    },
+    getTheme: () => document.documentElement.getAttribute('data-theme') || 'light',
+    applyTheme: (theme) => applyTheme(theme)
+  };
+
+  window.addEventListener('firebase-sync-update', () => {
+    const sec = document.getElementById('firebaseSection');
+    if (sec) {
+      sec.innerHTML = renderFirebaseSectionHtml();
+      bindFirebaseSection(sec);
+    }
   });
 
   // Initial render
