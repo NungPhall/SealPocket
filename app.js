@@ -2390,7 +2390,9 @@
   window.AppStateBridge = {
     getState: () => state,
     applyState: (newState) => {
+      const currentTab = state.activeTab || 'month';
       state = mergeDeep(defaultState(), newState);
+      state.activeTab = currentTab;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       switchTab(state.activeTab || 'month');
     },
@@ -2407,5 +2409,5 @@
   });
 
   // Initial render
-  switchTab(state.activeTab || 'month');
+  switchTab('month');
 })();
