@@ -1,19 +1,9 @@
-// วางค่า Firebase Config จาก Firebase Console > Project settings > Your apps > Web app (</>)
-// ตัวอย่าง:
-// export const firebaseConfig = {
-//   apiKey: "AIzaSy...",
-//   authDomain: "your-project.firebaseapp.com",
-//   projectId: "your-project",
-//   storageBucket: "your-project.firebasestorage.app",
-//   messagingSenderId: "1234567890",
-//   appId: "1:1234567890:web:abcdef..."
-// };
-
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAAnTEEHiJjc5zUpyy848upDd9eaS-Oigc",
+  authDomain: "pass-f3f6f.firebaseapp.com",
+  projectId: "pass-f3f6f",
+  storageBucket: "pass-f3f6f.firebasestorage.app",
+  messagingSenderId: "714960125912",
+  appId: "1:714960125912:web:6d8f952063475d3f687cad",
+  measurementId: "G-MMJLF718CH"
 };
