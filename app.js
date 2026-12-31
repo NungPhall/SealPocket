@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'pass_semester_simple_v1';
+  const STORAGE_KEY = 'seal_pocket_data_v1';
+  const LEGACY_STORAGE_KEY = 'pass_semester_simple_v1';
   const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   const GRADE_ORDER = ['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F'];
   const GRADE_POINTS = { A: 4.0, 'B+': 3.5, B: 3.0, 'C+': 2.5, C: 2.0, 'D+': 1.5, D: 1.0, F: 0.0 };
@@ -135,7 +136,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return defaultState();
       return mergeDeep(defaultState(), JSON.parse(raw));
     } catch {
@@ -2357,7 +2358,8 @@
   }
 
   // Theme toggle (light / dark)
-  const THEME_KEY = 'pass_semester_theme_v1';
+  const THEME_KEY = 'seal_pocket_theme_v1';
+  const LEGACY_THEME_KEY = 'pass_semester_theme_v1';
   const MOON_ICON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
   const SUN_ICON = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
 
@@ -2374,7 +2376,7 @@
   }
 
   const savedTheme = (() => {
-    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch { return 'light'; }
+    try { return localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || 'light'; } catch { return 'light'; }
   })();
   applyTheme(savedTheme);
 

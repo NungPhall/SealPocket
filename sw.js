@@ -1,10 +1,10 @@
-const CACHE = 'pass-semester-pwa-v1';
+const CACHE = 'seal-pocket-pwa-v1';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './app.js?v=3', './firebase-sync.js', './firebase-sync.js?v=2', './firebase-config.js', './firebase-config.js?v=2', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('pass-semester-pwa-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('seal-pocket-pwa-') || key.startsWith('pass-semester-pwa-')) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request = event.request;
