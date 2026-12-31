@@ -350,8 +350,13 @@
   }
 
   document.getElementById('modalClose').addEventListener('click', closeModal);
+  let modalMouseDownOnBackdrop = false;
+  document.getElementById('modalBackdrop').addEventListener('mousedown', (e) => {
+    modalMouseDownOnBackdrop = e.target.id === 'modalBackdrop';
+  });
   document.getElementById('modalBackdrop').addEventListener('click', (e) => {
-    if (e.target.id === 'modalBackdrop') closeModal();
+    if (modalMouseDownOnBackdrop && e.target.id === 'modalBackdrop') closeModal();
+    modalMouseDownOnBackdrop = false;
   });
 
   // Tab navigation
