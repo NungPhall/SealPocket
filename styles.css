@@ -1189,3 +1189,22 @@ input[type="range"]::-moz-range-thumb {
   }
   #modalBackdrop:has(#firebaseSection) .textarea { min-height: 72px; }
 }
+
+/* Equal widths for monthly budget number fields */
+#tab-month .slider-head .num-inline {
+  width: 116px;
+  min-width: 116px;
+  flex: 0 0 116px;
+  justify-content: flex-end;
+  gap: 5px;
+}
+#tab-month .slider-head .num-input,
+#tab-month .slider-head .num-input.small {
+  width: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#tab-month .slider-head .num-unit {
+  min-width: 20px;
+  text-align: center;
+}
